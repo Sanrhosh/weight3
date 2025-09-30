@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>You can do it Prichii</title>
+  <meta name="description" content="Daily diet & workout — You can do it Prichii" />
+  <style>
+    :root{
+      --bg:#070606;
+      --panel:#0f0f0f;
+      --gold:#d4af37;
+      --muted:rgba(212,175,55,0.14);
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --accent:#d4af37;
+      --text:#fff8ea;
+      --soft:#bfb1a0;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(212,175,55,0.04), transparent 8%),
+      linear-gradient(180deg,#000 0%, #070606 100%);color:var(--text);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:64px;height:64px;border-radius:12px;
+      background:linear-gradient(135deg,var(--gold),#f0d38a);
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#0b0b0b;
+      box-shadow:0 6px 30px rgba(212,175,55,0.14);
+      transform:translateZ(0);
+      animation:logoGlow 3s infinite alternate;
+    }
+    @keyframes logoGlow{
+      from{box-shadow:0 6px 18px rgba(212,175,55,0.06), 0 0 0 0 rgba(212,175,55,0.02)}
+      to{box-shadow:0 12px 40px rgba(212,175,55,0.18), 0 0 60px rgba(212,175,55,0.04)}
+    }
+    nav{display:flex;gap:10px}
+    nav button{background:transparent;border:1px solid rgba(212,175,55,0.12);color:var(--soft);padding:8px 12px;border-radius:10px;cursor:pointer;backdrop-filter: blur(4px)}
+    nav button:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start;margin-top:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:var(--radius); padding:20px; box-shadow:0 10px 30px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.03);}
+    .hero-left h1{font-size:2.3rem;margin:0 0 10px;letter-spacing:0.2px}
+    .glowTitle{
+      display:inline-block;
+      background: linear-gradient(90deg, var(--gold), #f7e7b0 40%, #ffd77a 60%, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight:800;
+      text-shadow:0 6px 28px rgba(212,175,55,0.06);
+      animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer{
+      0%{background-position: -200% 0}
+      100%{background-position: 200% 0}
+    }
+    .lead{color:var(--soft);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .btn{
+      background:linear-gradient(180deg,var(--gold), #f3d788);
+      color:#0b0b0b;padding:10px 14px;border-radius:12px;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(212,175,55,0.12);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover{transform:translateY(-4px);box-shadow:0 14px 50px rgba(212,175,55,0.18)}
+    .ghost{background:transparent;border:1px solid rgba(212,175,55,0.12);color:var(--soft);font-weight:600;padding:8px 12px;border-radius:10px}
+    .panel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+    .plan-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .date-pill{padding:6px 10px;border-radius:999px;background:rgba(212,175,55,0.06);color:var(--gold);font-weight:700}
+    .plan-section{margin-top:12px}
+    .list{display:flex;flex-direction:column;gap:8px}
+    .item{padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.02)}
+    .small{font-size:0.92rem;color:var(--soft)}
+    aside .quote{font-size:1.05rem; font-weight:600; margin:6px 0; min-height:58px}
+    .quote-anim{opacity:0;transform:translateY(8px);animation:fadeUp .6s forwards}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+    footer{margin-top:26px;padding-top:18px;border-top:1px dashed rgba(212,175,55,0.05);color:var(--soft);font-size:0.9rem;display:flex;justify-content:space-between;align-items:center}
+    /* small controls */
+    .controls{display:flex;gap:8px;align-items:center}
+    .iconbtn{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:10px;color:var(--soft);cursor:pointer}
+    .log{margin-top:10px;color:var(--soft);font-size:0.9rem}
+    .progress{height:10px;border-radius:999px;background:rgba(255,255,255,0.03);overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--gold), #f7e7b0);width:0%}
+    /* responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.hero-left{order:2}.hero-right{order:1}}
+    @media (max-width:540px){.logo{width:52px;height:52px}.brand .name{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <div style="font-weight:800;font-size:1.05rem">You can do it Prichii</div>
+          <div style="font-size:0.85rem;color:var(--soft)">Daily diet & workout • small wins daily</div>
+        </div>
+      </div>
+      <nav>
+        <button id="btnToday" class="ghost">Today's Plan</button>
+        <button id="btnWorkout" class="ghost">Workout</button>
+        <button id="btnDiet" class="ghost">Diet</button>
+        <button id="btnQuote" class="ghost">Motivate Me</button>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="hero-left card">
+        <h1><span class="glowTitle">You can do it Prichii</span></h1>
+        <p class="lead">Open this every day — your custom diet & exercise plan updates automatically. Celebrate small wins.</p>
+
+        <div class="cta-row">
+          <button class="btn" id="showTodayBtn">Show Today's Plan</button>
+          <button class="btn" id="completeBtn">Mark Complete ✔</button>
+          <button class="ghost" id="prevDay">◀ Prev</button>
+          <button class="ghost" id="nextDay">Next ▶</button>
+          <button class="btn" id="doneMamaBtn">Done Mama ✔</button>
+<label class="btn" for="picInput">Send Pic 📸</label>
+<input type="file" id="picInput" accept="image/*" capture="environment" style="display:none">
+
+        </div>
+
+        <div class="panel-grid">
+          <div class="card" style="padding:16px">
+            <div class="plan-title">
+              <div>
+                <div class="small">Plan</div>
+                <div style="font-weight:800" id="planName">—</div>
+              </div>
+              <div class="date-pill" id="planDate">—</div>
+            </div>
+
+            <div class="plan-section">
+              <div class="small" style="margin-bottom:8px">Diet — today's meals</div>
+              <div class="list" id="dietList">
+                <!-- diet items -->
+              </div>
+            </div>
+
+            <div class="plan-section" style="margin-top:12px">
+              <div class="small" style="margin-bottom:8px">Workout — today's exercises</div>
+              <div class="list" id="workoutList">
+                <!-- workout items -->
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <div class="small">Daily progress</div>
+              <div class="progress" style="margin-top:8px"><i id="progressBar" style="width:0%"></i></div>
+              <div class="log" id="logText">No logs yet.</div>
+            </div>
+          </div>
+
+          <aside class="card hero-right" style="padding:16px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="font-weight:800">Motivation</div>
+            </div>
+            <div class="quote" id="quoteBlock">Loading inspiration...</div>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="copyPlan">Copy Plan</button>
+              <button class="ghost" id="savePlan">Save to device</button>
+            </div>
+
+            <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+            <div style="font-weight:700">Streak</div>
+            <div class="small" style="margin-top:6px">Consistent days you've marked complete</div>
+            <div style="margin-top:8px;font-size:1.1rem;font-weight:800" id="streakCount">0</div>
+
+            <div style="margin-top:12px" class="small">Quick log</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input id="quickNote" placeholder="How was today?" style="flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--text)">
+              <button class="ghost" id="saveNote">Save</button>
+            </div>
+
+          </aside>
+        </div>
+
+        <div style="margin-top:18px;color:var(--soft);font-size:0.9rem">
+          <strong>How it works:</strong> The site cycles through the plan list by day index starting from the configured start date. You can use Prev/Next to preview other days. Click "Mark Complete" to update progress.
+        </div>
+      </section>
+
+      <!-- right column reduced duplication by putting important controls in left; right stays as a visual card -->
+      <div class="card hero-right" style="padding:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:800">Weekly Snapshot</div>
+            <div class="small">Overview of the next 7 days</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small">Today</div>
+            <div style="font-weight:800" id="todayShort">—</div>
+          </div>
+        </div>
+
+        <div id="weekList" style="margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+          <!-- populated by JS -->
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="startDateInput" type="date" style="padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--text)">
+          <div class="small" style="color:var(--soft)">Set start date (first plan = Day 1)</div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <footer>
+      <div>Made with ❤ — small, daily wins</div>
+      <div class="small">Tip: host on GitHub Pages or Vercel — it's frontend only.</div>
+    </footer>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * Configuration:
+     * - Edit START_DATE to the date Prichii started (ISO yyyy-mm-dd).
+     * - Edit PLANS array to add/change daily diet & workout info.
+     **************************************************************************/
+
+    // Set this to the day she started Day 1 (default set to today)
+    const DEFAULT_START = (new Date()).toISOString().slice(0,10); // modify if you want a fixed start
+    const START_DATE = localStorage.getItem('pc_start_date') || DEFAULT_START;
+
+    // Sample cycle of plans (you can expand to as many days as you like).
+    // Each plan can include meals array and workouts array.
+    const PLANS = [
+      {
+        name: "Day 1 — Reset & Hydrate",
+        meals: [
+          "Breakfast: Greek yogurt + berries + 1 tbsp honey",
+          "Snack: Apple slices + almond butter (1 tbsp)",
+          "Lunch: Grilled chicken salad (greens, cherry tomatoes, light vinaigrette)",
+          "Snack: Carrot sticks",
+          "Dinner: Baked salmon, steamed broccoli, small sweet potato"
+        ],
+        workouts: [
+          "10 min brisk walk warm-up",
+          "Full body 20 min circuit: 3 rounds (10 squats, 8 push-ups, 12 lunges, 30s plank)",
+          "5 min cool-down stretches"
+        ]
+      },
+      {
+        name: "Day 2 — Cardio Focus",
+        meals: [
+          "Breakfast: Oats with banana and chia",
+          "Snack: Handful of mixed nuts",
+          "Lunch: Turkey wrap with veg",
+          "Snack: Greek yogurt",
+          "Dinner: Stir-fried tofu with veggies"
+        ],
+        workouts: [
+          "20–30 min moderate cardio (jog, cycle or brisk walk)",
+          "10 min core: bicycle crunches, leg raises, plank holds"
+        ]
+      },
+      {
+        name: "Day 3 — Strength & Protein",
+        meals: [
+          "Breakfast: Smoothie (spinach, protein powder, almond milk)",
+          "Snack: Boiled egg",
+          "Lunch: Quinoa bowl with chickpeas & veggies",
+          "Snack: Sliced cucumber + hummus",
+          "Dinner: Grilled lean steak or tempeh + salad"
+        ],
+        workouts: [
+          "Strength training: upper body focus (push/pull) 30 min",
+          "Stretching 8 min"
+        ]
+      },
+      {
+        name: "Day 4 — Active Recovery",
+        meals: [
+          "Breakfast: Avocado toast + tomato",
+          "Snack: Pear",
+          "Lunch: Lentil soup + side salad",
+          "Snack: Cottage cheese",
+          "Dinner: Baked cod + green beans"
+        ],
+        workouts: [
+          "30–40 min easy walk or yoga session",
+          "Mobility routine 10 min"
+        ]
+      },
+      {
+        name: "Day 5 — HIIT Burn",
+        meals: [
+          "Breakfast: Egg white omelette with spinach",
+          "Snack: Orange",
+          "Lunch: Grilled chicken + quinoa + greens",
+          "Snack: Celery + peanut butter",
+          "Dinner: Veggie stir fry"
+        ],
+        workouts: [
+          "20 min HIIT (30s work / 30s rest) — jumping jacks, burpees, mountain climbers, squats",
+          "Cool down stretches"
+        ]
+      },
+      {
+        name: "Day 6 — Long Walk & Recovery Meals",
+        meals: [
+          "Breakfast: Yogurt bowl",
+          "Snack: Handful berries",
+          "Lunch: Salad with tuna or chickpeas",
+          "Snack: Protein bar (low sugar)",
+          "Dinner: Roasted veggies + lean protein"
+        ],
+        workouts: [
+          "Long walk 45–60 min at conversational pace",
+          "Foam rolling 10 min"
+        ]
+      },
+      {
+        name: "Day 7 — Flex Day",
+        meals: [
+          "Breakfast: Pancakes (healthy) + fruit",
+          "Snack: Nuts",
+          "Lunch: Choose a balanced meal",
+          "Snack: Veg sticks",
+          "Dinner: Enjoy a favorite healthy comfort meal"
+        ],
+        workouts: [
+          "Light activity: dance, bike, or play — 30 min",
+          "Gentle stretching"
+        ]
+      }
+      // Add more days as needed — the script cycles through PLANS based on days since START_DATE
+    ];
+
+
+    // Motivational quotes
+    const QUOTES = [
+      "Small steps every day — big changes over time.",
+      "Progress > Perfection. One day at a time.",
+      "You don't have to be extreme, just consistent.",
+      "Celebrate the small wins. They add up.",
+      "Strong today, stronger tomorrow.",
+      "You are closer than you were yesterday."
+    ];
+
+    // ----------------- Utility functions -----------------
+    function parseDateIso(s){ return new Date(s + "T00:00:00"); }
+    function daysBetween(a,b){ return Math.floor((b - a) / 86400000); }
+
+    // Calculate day index from START_DATE (0-based)
+    function getDayIndex(offset = 0){
+      const start = parseDateIso(START_DATE);
+      const today = new Date();
+      const baseIndex = daysBetween(start, today);
+      // allow manual offset for Prev/Next navigation
+      const idx = ((baseIndex + offset) % PLANS.length + PLANS.length) % PLANS.length;
+      return idx;
+    }
+
+    // Format display date for plan header
+    function formatDateOffset(offset = 0){
+      const start = parseDateIso(START_DATE);
+      const dayIndex = getDayIndex(offset);
+      // show the actual date for that plan: start + baseIndex + offset
+      const baseIndex = daysBetween(start, new Date());
+      const target = new Date(start.getTime() + (baseIndex + offset) * 86400000);
+      return target.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+    }
+
+    // ----------------- DOM references -----------------
+    const planNameEl = document.getElementById('planName');
+    const planDateEl = document.getElementById('planDate');
+    const dietListEl = document.getElementById('dietList');
+    const workoutListEl = document.getElementById('workoutList');
+    const quoteBlock = document.getElementById('quoteBlock');
+    const progressBar = document.getElementById('progressBar');
+    const logText = document.getElementById('logText');
+    const streakCount = document.getElementById('streakCount');
+    const weekList = document.getElementById('weekList');
+    const todayShort = document.getElementById('todayShort');
+    const startDateInput = document.getElementById('startDateInput');
+
+    // state
+    let navOffset = 0; // 0 => today
+    let completedDays = JSON.parse(localStorage.getItem('pc_completed') || '[]');
+    let notes = JSON.parse(localStorage.getItem('pc_notes') || '{}');
+
+    // initialize start date input and persist
+    startDateInput.value = START_DATE;
+    startDateInput.addEventListener('change', (e)=>{
+      const val = e.target.value;
+      if(!val) return;
+      localStorage.setItem('pc_start_date', val);
+      location.reload();
+    });
+
+    // ----------------- Rendering -----------------
+    function renderForOffset(off = 0){
+      navOffset = off;
+      const idx = getDayIndex(off);
+      const plan = PLANS[idx];
+      planNameEl.textContent = plan.name;
+      planDateEl.textContent = formatDateOffset(off);
+      // diet
+      dietListEl.innerHTML = '';
+      plan.meals.forEach(m => {
+        const d = document.createElement('div'); d.className = 'item small'; d.textContent = m;
+        dietListEl.appendChild(d);
+      });
+      // workout
+      workoutListEl.innerHTML = '';
+      plan.workouts.forEach(w => {
+        const d = document.createElement('div'); d.className = 'item small'; d.textContent = w;
+        workoutListEl.appendChild(d);
+      });
+
+      // progress/proportion: simple heuristic = number of completed items today if marked complete
+      const todayKey = getPlanKey(off);
+      const completed = completedDays.includes(todayKey);
+      progressBar.style.width = completed ? '100%' : '18%';
+      logText.textContent = notes[todayKey] ? "Notes: " + notes[todayKey] : (completed ? "Great job — marked complete!" : "Not completed yet. Mark it when done!");
+
+      // quote
+      setRandomQuote();
+
+      // week snapshot
+      renderWeekPreview();
+
+      // short
+      todayShort.textContent = plan.name.split('—')[0].trim();
+    }
+
+    function getPlanKey(off = 0){
+      const start = parseDateIso(START_DATE);
+      const baseIndex = daysBetween(start, new Date());
+      const idx = baseIndex + off;
+      // a stable key for a calendar date
+      const keyDate = new Date(start.getTime() + idx * 86400000);
+      return keyDate.toISOString().slice(0,10);
+    }
+
+    function setRandomQuote(){
+      const q = QUOTES[Math.floor(Math.random()*QUOTES.length)];
+      quoteBlock.classList.remove('quote-anim');
+      void quoteBlock.offsetWidth;
+      quoteBlock.textContent = q;
+      setTimeout(()=> quoteBlock.classList.add('quote-anim'), 10);
+    }
+
+    function renderWeekPreview(){
+      // show next 7 days starting from navOffset
+      weekList.innerHTML = '';
+      for(let i=0;i<7;i++){
+        const off = navOffset + i;
+        const idx = getDayIndex(off);
+        const plan = PLANS[idx];
+        const card = document.createElement('div');
+        card.style.padding = '10px';
+        card.style.borderRadius = '10px';
+        card.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02))';
+        card.style.border = '1px solid rgba(255,255,255,0.02)';
+        card.innerHTML = `<div style="font-weight:700;font-size:0.95rem">${formatDateOffset(off)}</div>
+                          <div class="small" style="margin-top:6px">${plan.name.split('—')[0].trim()}</div>`;
+        // clicking a card navigates to that offset
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', ()=>{ renderForOffset(off); });
+        weekList.appendChild(card);
+      }
+    }
+
+    // ----------------- Interactions -----------------
+    document.getElementById('showTodayBtn').addEventListener('click', ()=> renderForOffset(0));
+    document.getElementById('btnToday').addEventListener('click', ()=> renderForOffset(0));
+    document.getElementById('btnWorkout').addEventListener('click', ()=> {
+      // scroll to workout section visually
+      workoutListEl.firstElementChild && workoutListEl.firstElementChild.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+    document.getElementById('btnDiet').addEventListener('click', ()=> {
+      dietListEl.firstElementChild && dietListEl.firstElementChild.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+    document.getElementById('btnQuote').addEventListener('click', setRandomQuote);
+
+    document.getElementById('prevDay').addEventListener('click', ()=> { navOffset--; renderForOffset(navOffset); });
+    document.getElementById('nextDay').addEventListener('click', ()=> { navOffset++; renderForOffset(navOffset); });
+
+    document.getElementById('completeBtn').addEventListener('click', ()=>{
+      const key = getPlanKey(navOffset);
+      if(!completedDays.includes(key)) completedDays.push(key);
+      // keep unique
+      completedDays = Array.from(new Set(completedDays));
+      localStorage.setItem('pc_completed', JSON.stringify(completedDays));
+      renderForOffset(navOffset);
+      // update streak
+      computeStreak();
+    });
+
+    document.getElementById('saveNote').addEventListener('click', ()=>{
+      const key = getPlanKey(navOffset);
+      const text = document.getElementById('quickNote').value.trim();
+      if(text){
+        notes[key] = text;
+        localStorage.setItem('pc_notes', JSON.stringify(notes));
+        document.getElementById('quickNote').value = '';
+        renderForOffset(navOffset);
+      }
+    });
+
+    document.getElementById('copyPlan').addEventListener('click', async ()=>{
+      const idx = getDayIndex(navOffset);
+      const plan = PLANS[idx];
+      const text = `${plan.name}\n\nMeals:\n${plan.meals.join('\n')}\n\nWorkouts:\n${plan.workouts.join('\n')}`;
+      try{
+        await navigator.clipboard.writeText(text);
+        alert('Plan copied to clipboard — you can paste it into notes or messages!');
+      }catch(e){
+        alert('Could not copy automatically. Select the plan text to copy.');
+      }
+    });
+
+    document.getElementById('savePlan').addEventListener('click', ()=>{
+      // download today's plan as a text file
+      const idx = getDayIndex(navOffset);
+      const plan = PLANS[idx];
+      const content = `${plan.name}\n\nMeals:\n${plan.meals.join('\n')}\n\nWorkouts:\n${plan.workouts.join('\n')}`;
+      const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${plan.name.replace(/[^\w\s-]/g,'').slice(0,40)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('completeBtn').addEventListener('dblclick', ()=>{
+      // double click marks undone
+      const key = getPlanKey(navOffset);
+      completedDays = completedDays.filter(k => k !== key);
+      localStorage.setItem('pc_completed', JSON.stringify(completedDays));
+      renderForOffset(navOffset);
+      computeStreak();
+    });
+
+    // copy small keyboard shortcuts
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'n'){ navOffset++; renderForOffset(navOffset); }
+      if(e.key === 'p'){ navOffset--; renderForOffset(navOffset); }
+      if(e.key === 'm'){ setRandomQuote(); }
+    });
+
+    // ----------------- Streak computation -----------------
+    function computeStreak(){
+      // streak = consecutive days up to today that are marked complete
+      const start = parseDateIso(START_DATE);
+      const baseIndex = daysBetween(start, new Date());
+      let streak = 0;
+      for(let i=0;i<=baseIndex;i++){
+        const dateKey = new Date(start.getTime() + (baseIndex - i) * 86400000).toISOString().slice(0,10);
+        if(completedDays.includes(dateKey)) streak++;
+        else break;
+      }
+      streakCount.textContent = streak;
+    }
+
+    // ----------------- Init -----------------
+    (function init(){
+      // render initial
+      renderForOffset(0);
+      computeStreak();
+      // show weekly preview start date input default
+      startDateInput.value = START_DATE;
+      // preload small animations
+      setTimeout(()=> setRandomQuote(), 700);
+      // restore navOffset from URL hash?
+      const q = new URLSearchParams(location.search);
+      if(q.has('day')) {
+        const parsed = parseInt(q.get('day'),10);
+        if(!isNaN(parsed)) { navOffset = parsed; renderForOffset(navOffset); }
+      }
+    })();
+
+    // expose for debugging in console if needed
+    window.PW = {PLANS, START_DATE, renderForOffset, getDayIndex, setRandomQuote};
+    // ✅ Telegram integration
+    document.getElementById('doneMamaBtn').addEventListener('click', ()=>{
+      const BOT_TOKEN = "8244142051:AAGCh4Re6w-W7VxKyjx7T_QFJNgGTRnFl0k";
+      const CHAT_ID = "1134067206";
+      const message = "✅ Prichii has completed today's plan!";
+      fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({chat_id: CHAT_ID, text: message})
+      })
+      .then(res => res.json())
+      .then(data => alert("Telegram update sent!"))
+      .catch(err => alert("Failed to send Telegram update. Check bot token/chat id."));
+    });
+    <script>
+  // Replace with your bot token and chat ID
+  const BOT_TOKEN ="8244142051:AAGCh4Re6w-W7VxKyjx7T_QFJNgGTRnFl0k";
+  const CHAT_ID ="1134067206";
+
+  // ✅ Done Mama → send message
+  document.getElementById("doneMamaBtn").addEventListener("click", () => {
+    const message = "✅ Prichii has completed today's plan!";
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+    })
+    .then(() => alert("Telegram update sent!"))
+    .catch(() => alert("Error sending message to Telegram"));
+  });
+
+  // ✅ Send Pic → capture/upload and send to Telegram
+  document.getElementById("picInput").addEventListener("change", function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("chat_id", CHAT_ID);
+    formData.append("photo", file);
+
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+      method: "POST",
+      body: formData
+    })
+    .then(() => alert("Picture sent to Telegram!"))
+    .catch(() => alert("Error sending picture"));
+  });
+</script>
+
+    // Init
+    renderForOffset(0);
+  </script>
+  // ✅ Telegram integration
+  document.getElementById('doneMamaBtn').addEventListener('click', ()=>{
+    const BOT_TOKEN = "8244142051:AAGCh4Re6w-W7VxKyjx7T_QFJNgGTRnFl0k";
+    const CHAT_ID = "1134067206";
+    const message = "✅ Prichii has completed today's plan!";
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({chat_id: CHAT_ID, text: message})
+    })
+    .then(res => res.json())
+    .then(data => alert("Telegram update sent!"))
+    .catch(err => alert("Failed to send Telegram update. Check bot token/chat id."));
+  });
+  <script>
+// Replace with your bot token and chat ID
+const BOT_TOKEN ="8244142051:AAGCh4Re6w-W7VxKyjx7T_QFJNgGTRnFl0k";
+const CHAT_ID ="1134067206";
+
+// ✅ Done Mama → send message
+document.getElementById("doneMamaBtn").addEventListener("click", () => {
+  const message = "✅ Prichii has completed today's plan!";
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+  })
+  .then(() => alert("Telegram update sent!"))
+  .catch(() => alert("Error sending message to Telegram"));
+});
+
+// ✅ Send Pic → capture/upload and send to Telegram
+document.getElementById("picInput").addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  const formData = new FormData();
+  formData.append("chat_id", CHAT_ID);
+  formData.append("photo", file);
+
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+    method: "POST",
+    body: formData
+  })
+  .then(() => alert("Picture sent to Telegram!"))
+  .catch(() => alert("Error sending picture"));
+});
+</script>
+</body>
+</html>
